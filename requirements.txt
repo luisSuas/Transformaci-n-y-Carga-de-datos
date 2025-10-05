@@ -1,0 +1,4 @@
+flask
+pandas
+openpyxl
+nbformat>=5.9

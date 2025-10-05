@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard desde CSV/XLS → Gráficas & Porcentajes</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>Dashboard desde archivo(s) CSV/XLS</h1>
+    <p>Usando tu archivo (o carpeta) como “base de datos”. Filtros por fecha/área/categoría y gráficos automáticos.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="filters">
+        <div>
+          <label>Desde</label>
+          <input type="date" id="start">
+        </div>
+        <div>
+          <label>Hasta</label>
+          <input type="date" id="end">
+        </div>
+        <div>
+          <label>Área</label>
+          <select id="area"><option value="">(Todas)</option></select>
+        </div>
+        <div>
+          <label>Categoría</label>
+          <select id="categoria"><option value="">(Todas)</option></select>
+        </div>
+        <button id="btnConsultar">Consultar</button>
+        <button id="btnReload" title="Volver a leer CSV/XLS del disco">Recargar datos</button>
+      </div>
+      <small class="muted">Origen configurado en <strong>DATA_PATH</strong> (.env). Puede ser un archivo o una carpeta.</small>
+      <div id="error" class="error" style="display:none;"></div>
+    </section>
+
+    <section class="grid kpis" id="kpis" style="display:none;">
+      <div class="card"><div class="kpi-label">Filas</div><div class="kpi-value" id="kpiRows">0</div></div>
+      <div class="card"><div class="kpi-label">Columnas</div><div class="kpi-value" id="kpiCols">0</div></div>
+      <div class="card" id="kpiCat" style="display:none;">
+        <div class="kpi-label">Categoría analizada</div><div class="kpi-value" id="kpiCatName">—</div>
+      </div>
+    </section>
+
+    <section class="grid charts" id="charts" style="display:none;">
+      <div class="card"><h3>Suma por columna numérica</h3><canvas id="barChart"></canvas></div>
+      <div class="card"><h3>Distribución categórica (%)</h3><canvas id="pieChart"></canvas></div>
+    </section>
+
+    <section class="panel" id="preview" style="display:none;">
+      <h3>Vista previa (primeras 10 filas)</h3>
+      <div id="tableWrap" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="container footnote">Hecho con ♥ + Flask + Pandas + Chart.js</footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>
